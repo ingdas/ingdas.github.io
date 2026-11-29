@@ -275,6 +275,20 @@ body {width: 92%; margin: 0 auto} /* Center page without wrapper */
  border-radius: 4px;
  width: 100%;
 }
+.improv-photo{
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto 1.5em;
+  border-radius: 4px;
+}
+@media only screen and (min-width: 768px) {
+  .improv-photo{
+    float: right;
+    width: 40%;
+    margin: 0 0 1em 24px;
+  }
+}
 .info{
 
 }
