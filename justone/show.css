@@ -12,6 +12,8 @@ main {
 }
 h1 { margin: 0; font-size: 1.5rem; }
 p { margin: 0; line-height: 1.5; font-size: 1.1rem; color: #d5e2f0; }
+main a { color: #ffd23f; font-size: 1.1rem; padding: .5rem 0; }
+main a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 button {
   font: inherit; font-weight: 700; border: 0; border-radius: .75rem; cursor: pointer;
   padding: 1rem 1.25rem; background: #ffd23f; color: #12355b; touch-action: manipulation;
