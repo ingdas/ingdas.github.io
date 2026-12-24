@@ -1,5 +1,5 @@
-// Toont een woord schermvullend. Op een rechtop gehouden telefoon wordt het
-// woord een kwartslag gedraaid als het daardoor groter kan.
+// Toont een woord schermvullend. Op een rechtop gehouden telefoon staat elk
+// woord een kwartslag gedraaid, ook korte, zodat de richting altijd gelijk is.
 // Gedeeld door /justone en /justoneword.
 var Show = (function () {
   var show = document.getElementById('show');
@@ -19,7 +19,7 @@ var Show = (function () {
     function scale(width, height) {
       return Math.min(width * 0.92 / w, (height - bar) * 0.92 / h);
     }
-    var turn = H > W && scale(H, W) > scale(W, H);
+    var turn = H > W;
     stage.style.width = (turn ? H : W) + 'px';
     stage.style.height = (turn ? W : H) + 'px';
     stage.style.transform = 'translate(-50%, -50%)' + (turn ? ' rotate(90deg)' : '');
