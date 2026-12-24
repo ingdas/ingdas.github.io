@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <title>Just One – toon je hint</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12355b">
+  <link rel="stylesheet" href="/justone/show.css">
+  <style>
+    form { display: flex; flex-direction: column; gap: 1.25rem; }
+    label { font-size: 1.5rem; font-weight: 700; }
+    input {
+      width: 100%; font: inherit; font-size: 2rem; font-weight: 700; padding: 1rem;
+      border: 0; border-radius: .75rem; background: #fff; color: #12355b;
+    }
+    input:focus { outline: 4px solid #ffd23f; }
+  </style>
+</head>
+<body>
+  <main>
+    <form id="form">
+      <label for="clue">Jouw hint</label>
+      <input id="clue" type="text" maxlength="40" required autofocus
+             autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go">
+      <button class="big">Toon</button>
+    </form>
+    <p>Tik op het getoonde woord om terug te keren.</p>
+  </main>
+
+  <div id="show" hidden><div id="stage"><div id="area"><div id="word"></div></div></div></div>
+
+  <script src="/justone/show.js"></script>
+  <script>
+    var clue = document.getElementById('clue');
+    document.getElementById('form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var text = clue.value.trim();
+      if (!text) { clue.value = ''; clue.focus(); return; }
+      clue.blur(); // schermtoetsenbord weg
+      Show.open(text.toLocaleUpperCase('nl'), function () {
+        clue.focus();
+        clue.select(); // meteen overtypen voor de volgende ronde
+      });
+    });
+    Show.el.addEventListener('click', Show.close);
+  </script>
+</body>
+</html>

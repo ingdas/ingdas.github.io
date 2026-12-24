@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <title>Just One – woordgenerator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12355b">
+  <link rel="stylesheet" href="/justone/show.css">
+</head>
+<body>
+  <main>
+    <h1>Just One</h1>
+    <p>Ben jij de rader? Tik op de knop en draai het scherm meteen naar de anderen. Na 3 tellen verschijnt het woord.</p>
+    <button id="new" class="big">Nieuw woord</button>
+    <button id="again" class="secondary" hidden>Zelfde woord opnieuw tonen</button>
+  </main>
+
+  <div id="show" hidden>
+    <div id="stage">
+      <div id="area"><div id="word"></div></div>
+      <div id="actions" hidden>
+        <button id="other" class="secondary">Ander woord</button>
+        <button id="done">Verberg</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/justone/show.js"></script>
+  <script src="/justoneword/words.js"></script>
+  <script>
+    var KEY = 'justoneword-used';
+    var actions = document.getElementById('actions');
+    var again = document.getElementById('again');
+    var current = null;
+    var timer = null;
+    var used = [];
+    try { used = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
+
+    // Geen herhalingen tot alle woorden aan bod kwamen, ook na herladen.
+    function pick() {
+      var left = WORDS.filter(function (w) { return used.indexOf(w) < 0; });
+      if (!left.length) {
+        used = [];
+        left = WORDS.filter(function (w) { return w !== current; });
+      }
+      current = left[Math.floor(Math.random() * left.length)];
+      used.push(current);
+      try { localStorage.setItem(KEY, JSON.stringify(used)); } catch (e) {}
+    }
+
+    function reveal() {
+      actions.hidden = false;
+      Show.set(current.toLocaleUpperCase('nl'));
+    }
+
+    function countdown() {
+      var n = 3;
+      actions.hidden = true;
+      Show.open(String(n), function () {
+        clearInterval(timer);
+        again.hidden = !current;
+      });
+      clearInterval(timer);
+      timer = setInterval(function () {
+        n--;
+        if (n > 0) { Show.set(String(n)); return; }
+        clearInterval(timer);
+        reveal();
+      }, 1000);
+    }
+
+    document.getElementById('new').addEventListener('click', function () { pick(); countdown(); });
+    again.addEventListener('click', countdown);
+    document.getElementById('other').addEventListener('click', function () { pick(); reveal(); });
+    document.getElementById('done').addEventListener('click', Show.close);
+  </script>
+</body>
+</html>
